@@ -201,9 +201,14 @@
       transition: all 0.2s ease;
     }
 
+    /* Texto indicativo translúcido e não editável estilo app de banco */
     input::placeholder {
-      color: rgba(255, 255, 255, 0.65);
+      color: rgba(255, 255, 255, 0.42);
       font-weight: 600;
+      opacity: 1;
+      user-select: none;
+      -webkit-user-select: none;
+      pointer-events: none;
     }
 
     input:focus,
@@ -211,6 +216,12 @@
       outline: none;
       border-color: var(--primary-neon);
       box-shadow: 0 0 12px rgba(255, 22, 228, 0.45);
+    }
+
+    .staff-subpanel {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     .red-bucket-banner {
@@ -827,40 +838,69 @@
 
     <div class="staff-login-footer">
       <button type="button" class="btn-staff-entry" onclick="openStaffLoginScreen()">
-        🔐 Login Administração / Monitor
+        🔐 Login Administrativo
       </button>
     </div>
   </section>
 
-  <!-- TELA LOGIN EQUIPE (ADMIN / MONITOR) -->
+  <!-- TELA LOGIN ADMINISTRATIVO (COM ACESSO AO MONITOR LOGO ABAIXO) -->
   <section id="screen-staff-login" class="screen">
     <div class="card">
-      <span class="step-badge">ACESSO DA EQUIPE</span>
-      <h2>Login Administração / Monitor</h2>
+      <span class="step-badge">LOGIN ADMINISTRATIVO</span>
+      <h2>Login Administrativo</h2>
 
-      <label for="login-cpf-user">Usuário Admin (admin) ou CPF (Monitor) *</label>
-      <input type="text" id="login-cpf-user" placeholder="Digite admin ou seu CPF" />
+      <label for="admin-login-user">Usuário</label>
+      <input type="text" id="admin-login-user" placeholder="Usuário" autocomplete="off" />
 
-      <label for="login-password">Senha *</label>
-      <input type="password" id="login-password" placeholder="Digite sua senha" />
+      <label for="admin-login-password">Senha</label>
+      <input type="password" id="admin-login-password" placeholder="Senha" autocomplete="off" />
 
-      <label for="login-turno">Turno de Atuação (Monitor)</label>
-      <select id="login-turno">
+      <button type="button" class="btn btn-primary" onclick="handleAdminLogin()">
+        Entrar como Administrador →
+      </button>
+
+      <button type="button" class="btn btn-outline" onclick="showScreen('screen-welcome')">
+        ← Voltar
+      </button>
+
+      <div class="staff-subpanel">
+        <h3>Acesso ao Monitor</h3>
+        <button type="button" class="btn btn-call-action" onclick="openMonitorAccessScreen()">
+          Acesso ao Monitor →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA ACESSO DO MONITOR -->
+  <section id="screen-monitor-login" class="screen">
+    <div class="card">
+      <span class="step-badge">ACESSO DO MONITOR</span>
+      <h2>Login do Monitor</h2>
+
+      <label for="monitor-login-cpf">CPF</label>
+      <input type="text" id="monitor-login-cpf" placeholder="CPF" autocomplete="off" />
+
+      <label for="monitor-login-password">Senha</label>
+      <input type="password" id="monitor-login-password" placeholder="Senha" autocomplete="off" />
+
+      <label for="monitor-login-turno">Turno de Atuação</label>
+      <select id="monitor-login-turno">
         <option value="Manhã">Manhã</option>
         <option value="Tarde">Tarde</option>
         <option value="Noite">Noite</option>
       </select>
 
-      <button type="button" class="btn btn-primary" onclick="handleStaffLogin()">
-        Entrar →
+      <button type="button" class="btn btn-primary" onclick="handleMonitorLogin()">
+        Entrar como Monitor →
       </button>
 
       <button type="button" class="link-register" onclick="openMonitorRegisterScreen()">
         Cadastre-se aqui (Novo Monitor)
       </button>
 
-      <button type="button" class="btn btn-outline" onclick="showScreen('screen-welcome')">
-        ← Voltar para Início
+      <button type="button" class="btn btn-outline" onclick="openStaffLoginScreen()">
+        ← Voltar
       </button>
     </div>
   </section>
@@ -871,7 +911,7 @@
       <span class="step-badge">CADASTRO DE MONITOR</span>
       <h2>Cadastro de Monitor</h2>
 
-      <label>Selfie do Monitor *</label>
+      <label>Selfie do Monitor</label>
       <div class="photo-box">
         <img id="preview-monitor-photo" class="avatar-preview" src="" alt="Selfie do Monitor" />
         <input type="file" id="input-monitor-photo" accept="image/*" capture="user" hidden />
@@ -880,30 +920,30 @@
         </button>
       </div>
 
-      <label for="m-name">Nome Completo *</label>
-      <input type="text" id="m-name" placeholder="Ex: Rafael Mendes de Souza Costa" />
+      <label for="m-name">Nome</label>
+      <input type="text" id="m-name" placeholder="Nome" autocomplete="off" />
 
-      <label for="m-cpf">CPF (Será o seu login) *</label>
-      <input type="text" id="m-cpf" placeholder="Ex: 032 2016 4006 9" />
+      <label for="m-cpf">CPF</label>
+      <input type="text" id="m-cpf" placeholder="CPF" autocomplete="off" />
 
-      <label for="m-phone">Número de Contato *</label>
-      <input type="tel" id="m-phone" placeholder="Ex: (84) 99999-9999" />
+      <label for="m-phone">Número de contato</label>
+      <input type="tel" id="m-phone" placeholder="Número de contato" autocomplete="off" />
 
-      <label for="m-shift">Turno (Opcional)</label>
-      <input type="text" id="m-shift" placeholder="Ex: Manhã, Tarde, Noite (opcional)" />
+      <label for="m-shift">Turno</label>
+      <input type="text" id="m-shift" placeholder="Turno" autocomplete="off" />
 
-      <label for="m-pass1">Crie uma Senha *</label>
-      <input type="password" id="m-pass1" placeholder="Crie sua senha de acesso" />
+      <label for="m-pass1">Senha</label>
+      <input type="password" id="m-pass1" placeholder="Senha" autocomplete="off" />
 
-      <label for="m-pass2">Repita a Senha *</label>
-      <input type="password" id="m-pass2" placeholder="Repita a mesma senha" />
+      <label for="m-pass2">Repetir senha</label>
+      <input type="password" id="m-pass2" placeholder="Repetir senha" autocomplete="off" />
 
       <button type="button" class="btn btn-primary" onclick="submitMonitorRegister()">
         Enviar Cadastro para Aprovação ✓
       </button>
 
-      <button type="button" class="btn btn-outline" onclick="openStaffLoginScreen()">
-        ← Voltar ao Login
+      <button type="button" class="btn btn-outline" onclick="openMonitorAccessScreen()">
+        ← Voltar
       </button>
     </div>
   </section>
@@ -914,19 +954,19 @@
       <span class="step-badge">PASSO 1 DE 2 • RESPONSÁVEL</span>
       <h2>Dados do Responsável</h2>
 
-      <label for="p-whatsapp">WhatsApp / Telefone *</label>
-      <input type="tel" id="p-whatsapp" required />
+      <label for="p-whatsapp">WhatsApp</label>
+      <input type="tel" id="p-whatsapp" placeholder="WhatsApp" autocomplete="off" required />
 
-      <label for="p-name">Nome Completo *</label>
-      <input type="text" id="p-name" required />
+      <label for="p-name">Nome</label>
+      <input type="text" id="p-name" placeholder="Nome" autocomplete="off" required />
 
-      <label for="p-cpf">CPF *</label>
-      <input type="tel" id="p-cpf" required />
+      <label for="p-cpf">CPF</label>
+      <input type="tel" id="p-cpf" placeholder="CPF" autocomplete="off" required />
 
-      <label for="p-emergency">Contato de Emergência *</label>
-      <input type="text" id="p-emergency" required />
+      <label for="p-emergency">Contato de emergência</label>
+      <input type="text" id="p-emergency" placeholder="Contato de emergência" autocomplete="off" required />
 
-      <label>Selfie do Responsável (Segurança na Saída) *</label>
+      <label>Selfie do Responsável (Segurança na Saída)</label>
       <div class="photo-box">
         <img id="preview-parent-photo" class="avatar-preview" src="" alt="Selfie do Responsável" />
         <input type="file" id="input-parent-photo" accept="image/*" capture="user" hidden />
@@ -940,6 +980,10 @@
 
       <button type="button" class="btn btn-primary" onclick="goToChildStep()">
         Continuar para Dados da Criança →
+      </button>
+
+      <button type="button" class="btn btn-outline" onclick="showScreen('screen-welcome')">
+        ← Voltar
       </button>
     </div>
   </section>
@@ -971,19 +1015,19 @@
         </button>
       </div>
 
-      <label for="c-name">Nome da Criança *</label>
-      <input type="text" id="c-name" required />
+      <label for="c-name">Nome</label>
+      <input type="text" id="c-name" placeholder="Nome" autocomplete="off" required />
 
-      <label for="c-age">Idade / Data de Nascimento *</label>
-      <input type="text" id="c-age" required />
+      <label for="c-age">Data de nascimento</label>
+      <input type="text" id="c-age" placeholder="Data de nascimento" autocomplete="off" required />
 
-      <label for="c-pickup">Outra pessoa autorizada a retirar?</label>
-      <input type="text" id="c-pickup" placeholder="Ex: Avó Helena (ou deixe vazio)" />
+      <label for="c-pickup">Autorizado a retirar</label>
+      <input type="text" id="c-pickup" placeholder="Autorizado a retirar" autocomplete="off" />
 
-      <label for="c-package">Tempo de Permanência (Digite o tempo) *</label>
-      <input type="text" id="c-package" placeholder="Ex: 1 hora, 45 min, 2 horas..." required />
+      <label for="c-package">Tempo de permanência</label>
+      <input type="text" id="c-package" placeholder="Tempo de permanência" autocomplete="off" required />
 
-      <label>Foto de Entrada da Criança *</label>
+      <label>Foto de Entrada da Criança</label>
       <div class="photo-box">
         <img id="preview-child-photo" class="avatar-preview" src="" alt="Foto da Criança" />
         <input type="file" id="input-child-photo" accept="image/*" capture="user" hidden />
@@ -998,19 +1042,23 @@
       <div class="checkbox-row">
         <input type="checkbox" id="chk-rules" checked />
         <label for="chk-rules" style="margin:0; font-weight:600; color:var(--text-white); text-transform:none;">
-          Aceito o <strong>Termo de Responsabilidade</strong> do Vila Trampolim (regras e meias antiderrapantes). *
+          Aceito o <strong>Termo de Responsabilidade</strong> do Vila Trampolim (regras e meias antiderrapantes).
         </label>
       </div>
 
       <div class="checkbox-row">
         <input type="checkbox" id="chk-lgpd" checked />
         <label for="chk-lgpd" style="margin:0; font-weight:600; color:var(--text-white); text-transform:none;">
-          Concordo com o uso interno de dados e fotos para segurança e emissão da pulseira (LGPD). *
+          Concordo com o uso interno de dados e fotos para segurança e emissão da pulseira (LGPD).
         </label>
       </div>
 
       <button type="button" class="btn btn-primary" onclick="submitChildStep()">
         Concluir Cadastro e Gerar Pulseira ✓
+      </button>
+
+      <button type="button" class="btn btn-outline" onclick="showScreen('screen-welcome')">
+        ← Voltar
       </button>
     </div>
   </section>
@@ -1095,6 +1143,10 @@
       <button type="button" class="btn btn-outline" onclick="addAnotherChild()">
         + Adicionar Outra Criança
       </button>
+
+      <button type="button" class="btn btn-outline" onclick="showScreen('screen-welcome')">
+        ← Voltar ao Início
+      </button>
     </div>
   </section>
 
@@ -1112,7 +1164,7 @@
 
       <div class="section-box">
         <h3>🔎 Pesquisar Histórico de Crianças</h3>
-        <input type="text" id="monitor-search-input" placeholder="Digite o nome da criança para buscar no histórico..." oninput="renderMonitorLists()" />
+        <input type="text" id="monitor-search-input" placeholder="Nome" autocomplete="off" oninput="renderMonitorLists()" />
         <div id="monitor-history-results" class="text-list"></div>
       </div>
 
@@ -1136,7 +1188,7 @@
 
       <div class="section-box">
         <h3>🔎 Pesquisa de Crianças (Ativas, Finalizando e Finalizadas)</h3>
-        <input type="text" id="admin-search-input" placeholder="Pesquisar nome da criança..." oninput="renderAdminLists()" />
+        <input type="text" id="admin-search-input" placeholder="Nome" autocomplete="off" oninput="renderAdminLists()" />
         <div id="admin-search-results" class="text-list"></div>
       </div>
 
@@ -1200,42 +1252,14 @@
     return limpa.startsWith("data:image/") || limpa.startsWith("https://");
   }
 
-  function randInt(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-  }
-
-  function randomPhone() {
-    return `(84) 9${randInt(1000, 9999)}-${randInt(1000, 9999)}`;
-  }
-
-  function randomCPF() {
-    const p1 = String(randInt(100, 999));
-    const p2 = String(randInt(100, 999));
-    const p3 = String(randInt(100, 999));
-    const d = String(randInt(10, 99));
-    return `${p1}.${p2}.${p3}-${d}`;
-  }
-
-  const nomesResponsaveis = ["Rafael Mendes", "Juliana Rocha", "Marcos Almeida", "Camila Ferreira"];
-  const nomesEmergencia = ["Camila (Mãe)", "Paulo (Pai)", "Helena (Avó)", "Lucas (Tio)"];
-  const nomesCriancas = ["Lucas Mendes", "Sofia Rocha", "Theo Almeida", "Valentina Ferreira"];
-
-  function fillRandomParentDefaults() {
-    document.getElementById("p-whatsapp").value = randomPhone();
-    document.getElementById("p-name").value = nomesResponsaveis[randInt(0, nomesResponsaveis.length - 1)];
-    document.getElementById("p-cpf").value = randomCPF();
-    document.getElementById("p-emergency").value = `${nomesEmergencia[randInt(0, nomesEmergencia.length - 1)]} - ${randomPhone()}`;
-  }
-
-  function fillRandomChildDefaults(childIndex = 0) {
-    document.getElementById("c-name").value = nomesCriancas[childIndex % nomesCriancas.length];
-    document.getElementById("c-age").value = `${randInt(3, 10)} anos`;
+  function clearChildFormFields() {
+    document.getElementById("c-name").value = "";
+    document.getElementById("c-age").value = "";
     document.getElementById("c-pickup").value = "";
-    document.getElementById("c-package").value = `${randInt(30, 120)} min`;
+    document.getElementById("c-package").value = "";
   }
 
-  fillRandomParentDefaults();
-  fillRandomChildDefaults(0);
+  clearChildFormFields();
 
   function getTodayKey() {
     const d = new Date();
@@ -1534,7 +1558,7 @@
     document.getElementById("c-name").value = kid.nome;
     document.getElementById("c-age").value = kid.idade || "";
     document.getElementById("c-pickup").value = kid.autorizadoRetirada || "";
-    document.getElementById("c-package").value = kid.pacote || "60 min";
+    document.getElementById("c-package").value = kid.pacote || "";
     if (ehImagemValida(kid.fotoBase64)) {
       sessionState.currentChildPhoto = kid.fotoBase64;
       const preview = document.getElementById("preview-child-photo");
@@ -1621,9 +1645,15 @@
   }
 
   function openStaffLoginScreen() {
-    document.getElementById("login-cpf-user").value = "";
-    document.getElementById("login-password").value = "";
+    document.getElementById("admin-login-user").value = "";
+    document.getElementById("admin-login-password").value = "";
     showScreen("screen-staff-login");
+  }
+
+  function openMonitorAccessScreen() {
+    document.getElementById("monitor-login-cpf").value = "";
+    document.getElementById("monitor-login-password").value = "";
+    showScreen("screen-monitor-login");
   }
 
   function openMonitorRegisterScreen() {
@@ -1654,7 +1684,7 @@
       return;
     }
     if (!nome || !cpfKey || !contato || !pass1 || !pass2) {
-      alert("Preencha nome, CPF, contato e crie/repita a senha.");
+      alert("Preencha nome, CPF, número de contato e crie/repita a senha.");
       return;
     }
     if (pass1 !== pass2) {
@@ -1677,16 +1707,15 @@
 
     syncMonitorToCloud(monRecord);
     alert("Cadastro enviado! Aguarde a aprovação do administrador para realizar o login.");
-    openStaffLoginScreen();
+    openMonitorAccessScreen();
   }
 
-  function handleStaffLogin() {
-    const userInput = document.getElementById("login-cpf-user").value.trim();
-    const passInput = document.getElementById("login-password").value;
-    const turnoEscolhido = document.getElementById("login-turno").value;
+  function handleAdminLogin() {
+    const userInput = document.getElementById("admin-login-user").value.trim();
+    const passInput = document.getElementById("admin-login-password").value;
 
     if (!userInput || !passInput) {
-      alert("Informe o usuário/CPF e a senha.");
+      alert("Informe o usuário e a senha do administrador.");
       return;
     }
 
@@ -1702,11 +1731,24 @@
       return;
     }
 
-    const cpfKey = normalizeCpf(userInput);
+    alert("Usuário ou senha de administrador inválidos.");
+  }
+
+  function handleMonitorLogin() {
+    const cpfInput = document.getElementById("monitor-login-cpf").value.trim();
+    const passInput = document.getElementById("monitor-login-password").value;
+    const turnoEscolhido = document.getElementById("monitor-login-turno").value;
+
+    if (!cpfInput || !passInput) {
+      alert("Informe o CPF e a senha do monitor.");
+      return;
+    }
+
+    const cpfKey = normalizeCpf(cpfInput);
     const found = sessionState.monitorsList.find(m => m.cpfKey === cpfKey);
 
     if (!found) {
-      alert("Usuário ou monitor não encontrado. Para administrador, use o usuário 'admin'.");
+      alert("Monitor não encontrado.");
       return;
     }
     if (found.status !== "ATIVO") {
@@ -1807,7 +1849,7 @@
     const chkLgpd = document.getElementById("chk-lgpd").checked;
 
     if (!cName || !cAge || !cPackage) {
-      alert("Preencha nome, idade e tempo de permanência da criança.");
+      alert("Preencha nome, data de nascimento e tempo de permanência da criança.");
       return;
     }
     if (!sessionState.currentChildPhoto) {
@@ -1868,8 +1910,8 @@
     const fichaUrl = `${window.location.origin}${window.location.pathname}?sessao=${sessionState.sessionId}&crianca=${childRecord.id}`;
     new QRCode(qrBox, {
       text: fichaUrl,
-      width: 68,
-      height: 68
+      width: 82,
+      height: 82
     });
 
     const pill = document.getElementById("print-status-pill");
@@ -1887,7 +1929,7 @@
   function addAnotherChild() {
     const nextIdx = sessionState.children.length;
     sessionState.selectedSavedKidIndex = null;
-    fillRandomChildDefaults(nextIdx);
+    clearChildFormFields();
     sessionState.currentChildPhoto = "";
     const preview = document.getElementById("preview-child-photo");
     preview.src = "";
@@ -2194,7 +2236,7 @@
       <button type="button" class="btn-close-x" onclick="closeDetailOverlay()">✕</button>
       <h3>${child.nome}</h3>
       <div class="detail-photos">${kidPhotoHtml}${parentPhotoHtml}</div>
-      <div class="detail-info-line"><strong>Idade:</strong> ${child.idade || "-"}</div>
+      <div class="detail-info-line"><strong>Data de nascimento:</strong> ${child.idade || "-"}</div>
       <div class="detail-info-line"><strong>Status:</strong> ${st}</div>
       ${timingLine}
       <div class="detail-info-line"><strong>Responsável:</strong> ${child.responsavelNome || "-"}</div>
@@ -2253,9 +2295,9 @@
       <button type="button" class="btn-close-x" onclick="closeDetailOverlay()">✕</button>
       <h3>Monitor • ${mon.nome}</h3>
       ${photoHtml}
-      <div class="detail-info-line"><strong>CPF (Login):</strong> ${mon.cpfDisplay || mon.cpfKey}</div>
-      <div class="detail-info-line"><strong>Contato:</strong> ${mon.contato}</div>
-      <div class="detail-info-line"><strong>Turno no Cadastro:</strong> ${mon.turno || "Não informado"}</div>
+      <div class="detail-info-line"><strong>CPF:</strong> ${mon.cpfDisplay || mon.cpfKey}</div>
+      <div class="detail-info-line"><strong>Número de contato:</strong> ${mon.contato}</div>
+      <div class="detail-info-line"><strong>Turno:</strong> ${mon.turno || "Não informado"}</div>
       <div class="detail-info-line"><strong>Status Atual:</strong> ${mon.status}</div>
       <div class="detail-info-line"><strong>Senha Atual:</strong> ${mon.senha}</div>
 
@@ -2268,8 +2310,8 @@
         </button>
       </div>
 
-      <label for="admin-edit-mon-pass">Editar / Redefinir Senha do Monitor</label>
-      <input type="text" id="admin-edit-mon-pass" value="${mon.senha}" />
+      <label for="admin-edit-mon-pass">Nova senha</label>
+      <input type="text" id="admin-edit-mon-pass" placeholder="Senha" value="${mon.senha}" autocomplete="off" />
       <button type="button" class="btn btn-call-action" onclick="saveEditedMonitorPass('${mon.cpfKey}')">
         Salvar Nova Senha e Informar Monitor
       </button>
